@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>佳樂診所治療排程預約系統</title>
+    
+    <!-- 1. 超強效錯誤捕捉：攔截模組載入失敗 -->
+    <script>
+      (function() {
+        var root = null;
+        function showError(msg, details) {
+          root = root || document.getElementById('root');
+          if (root) {
+            root.innerHTML = '<div style="padding:24px; color:#b91c1c; font-family:sans-serif; background:#fef2f2; border:2px solid #fee2e2; border-radius:16px; margin:20px; box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1);">' +
+              '<h2 style="margin:0 0 12px 0; font-size:18px;">⚠️ 系統啟動攔截器</h2>' +
+              '<p style="margin:0 0 8px 0; font-weight:bold;">' + msg + '</p>' +
+              '<pre style="white-space:pre-wrap; font-size:12px; background:#fff; padding:12px; border-radius:8px; border:1px solid #fee2e2;">' + details + '</pre>' +
+              '<p style="font-size:13px; color:#7f1d1d; margin-top:12px;">提示：這通常是網路連接 esm.sh 失敗或 Import Map 衝突。請嘗試重新整理頁面。</p></div>';
+          }
+        }
+
+        window.addEventListener('error', function(e) {
+          if (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK') {
+            showError('資源載入失敗', '無法讀取檔案: ' + (e.target.src || e.target.href));
+          } else {
+            showError('執行期錯誤', e.message + ' at ' + e.filename + ':' + e.lineno);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(e) {
+          showError('非同步錯誤 (Promise Rejection)', e.reason);
+        });
+      })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 使用穩定版的 es-module-shims -->
+    <script async src="https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { cheer: { yellow: '#f9e076', orange: '#ffb85f', dark: '#44403c', light: '#fffbf0' } },
+            fontFamily: { sans: ['"Noto Sans TC"', 'Nunito', 'sans-serif'] },
+            borderRadius: { '4xl': '2.5rem', '5xl': '3rem' }
+          }
+        }
+      }
+    </script>
+
+    <!-- 清理後的 Import Map：移除所有版本衝突項目 -->
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.463.0?external=react",
+    "recharts": "https://esm.sh/recharts@2.13.3?external=react,react-dom",
+    "date-fns": "https://esm.sh/date-fns@4.1.0",
+    "date-fns/locale": "https://esm.sh/date-fns@4.1.0/locale",
+    "firebase/app": "https://esm.sh/firebase@10.8.1/app",
+    "firebase/firestore": "https://esm.sh/firebase@10.8.1/firestore",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "date-fns/": "https://esm.sh/date-fns@^4.1.0/",
+    "firebase/": "https://esm.sh/firebase@^12.9.0/"
+  }
+}
+</script>
+    
+    <style>
+      body { background-color: #fdfaf6; margin: 0; }
+      #root:empty::before {
+        content: "正在初始化佳樂診所系統...";
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #a8a29e;
+        font-family: sans-serif;
+        font-weight: 500;
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      // 使用更嚴謹的載入方式
+      import "./index.tsx";
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
